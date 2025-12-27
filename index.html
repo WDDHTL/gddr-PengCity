@@ -1,0 +1,828 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鹏城FC | 官方网站</title>
+  <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"> -->
+  <style>
+    /* 主题色与全局变量 */
+    :root {
+      --bg: #051227;
+      --bg-alt: #0a1d36;
+      --primary: #4ab3ff;
+      --accent: #9ad8ff;
+      --text: #eaf3ff;
+      --muted: #a7bcd4;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 12% 18%, rgba(74, 179, 255, 0.18), transparent 32%), radial-gradient(circle at 82% 6%, rgba(154, 216, 255, 0.16), transparent 26%), var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 19, 28, 0.8);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      margin-left: 18px;
+    }
+
+    .crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #fff url('pic/logo.jpeg') center/cover no-repeat;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      padding: 8px 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .user-menu {
+      position: relative;
+      margin-left: auto;
+    }
+
+    .user-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      background: #0b1d36;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 8px;
+      display: none;
+      min-width: 120px;
+      z-index: 10;
+    }
+
+    .user-dropdown button {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .cta {
+      background: linear-gradient(120deg, var(--primary), #73c8ff);
+      color: #041019;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(46, 213, 151, 0.25);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: 46px;
+      line-height: 1.05;
+    }
+
+    h2 {
+      font-size: 28px;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0 0 14px;
+    }
+
+    .ghost {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: rgba(154, 216, 255, 0.16);
+      margin-bottom: 8px;
+    }
+
+    .match {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .vs {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .tiny {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .news-card {
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+      display: grid;
+      gap: 8px;
+    }
+
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .players {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .player {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: grid;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .player .role {
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .carousel {
+      max-width: 1200px;
+      width: 80%;
+      margin: 16px auto 0;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .carousel-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.6s ease;
+      will-change: transform;
+      position: relative;
+      z-index: 1;
+    }
+
+    .slide {
+      min-width: 100%;
+      aspect-ratio: 16 / 7;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(5, 18, 39, 0.6);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(6px);
+      z-index: 2;
+    }
+
+    .carousel-btn.prev {
+      left: 14px;
+    }
+
+    .carousel-btn.next {
+      right: 14px;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(5, 18, 39, 0.55);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--primary);
+      border-color: #fff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      backdrop-filter: blur(6px);
+    }
+
+    .modal {
+      background: #0b1d36;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      width: min(360px, 90vw);
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
+      position: relative;
+    }
+
+    .modal h3 {
+      margin: 0;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .error {
+      color: #ff9b9b;
+      font-size: 13px;
+      min-height: 16px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 28px 24px 36px;
+      border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(10, 29, 54, 0.6), var(--bg));
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer .social {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    footer .social a {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 49%;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    } 
+
+    .footer-note {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+  </style>
+</head>
+
+<body>
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="crest"></div>
+          <div>
+            <strong>深圳新鹏城</strong><br>
+            <span style="color: var(--muted); font-size: 13px;">中国超级联赛</span>
+          </div>
+        </div>
+        <nav class="nav-links">
+        <ul>
+          <li><a href="#matches">赛程</a></li>
+          <li><a href="#squad">阵容</a></li>
+          <li><a href="#news">新闻</a></li>
+          <li><a href="#tickets">购票</a></li>
+        </ul>
+      </nav>
+      <div class="user-menu" id="userMenu">
+        <button class="cta" id="loginBtn">登录</button>
+        <div class="user-dropdown" id="userDropdown">
+          <button type="button" id="logoutBtn">退出登录</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="carousel" aria-label="俱乐部焦点轮播">
+      <div class="carousel-frame">
+        <button class="carousel-btn prev" aria-label="上一张">‹</button>
+        <div class="carousel-track"></div>
+        <button class="carousel-btn next" aria-label="下一张">›</button>
+        <div class="carousel-dots" aria-label="轮播分页指示"></div>
+      </div>
+    </section>
+
+    <section class="section" id="matches">
+      <h2>即将到来的赛程</h2>
+      <p>守护主场 · 远征同声。</p>
+      <div class="section-grid">
+        <div class="card">
+          <div class="chip">赛程中枢</div>
+          <div class="schedule-list" id="schedule"></div>
+        </div>
+        <div class="card">
+          <div class="chip">全部赛程</div>
+          <div class="matches-grid" id="matchesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="squad">
+      <h2>一线队阵容</h2>
+      <div class="players">
+        <div class="player">
+          <div class="role">前锋</div>
+          <strong>莱昂索 · 9号</strong>
+          <span class="tiny">巴西 右脚</span>
+        </div>
+        <div class="player">
+          <div class="role">前锋</div>
+          <strong>安永佳 · 19</strong>
+          <span class="tiny">中国香港 未知</span>
+        </div>
+        <div class="player">
+          <div class="role">前锋</div>
+          <strong>拜合拉木 · 27</strong>
+          <span class="tiny">中国 未知</span>
+        </div>
+        <div class="player">
+          <div class="role">前锋</div>
+          <strong>韦斯利 · 7</strong>
+          <span class="tiny">巴西 右脚</span>
+        </div>
+        <div class="player">
+          <div class="role">中场</div>
+          <strong>卡尔采夫 · 36</strong>
+          <span class="tiny">中国 未知</span>
+        </div>
+        <div class="player">
+          <div class="role">中场</div>
+          <strong>张晓彬 · 12</strong>
+          <span class="tiny">中国 右脚</span>
+        </div>
+        <div class="player">
+          <div class="role">中场</div>
+          <strong>加西亚 · 11</strong>
+          <span class="tiny">中国 右脚</span>
+        </div>
+        <div class="player">
+          <div class="role">中场</div>
+          <strong>张煜东 · 28</strong>
+          <span class="tiny">中国 右脚</span>
+        </div>
+        <div class="player">
+          <div class="role">中场</div>
+          <strong>廖力生 · 6</strong>
+          <span class="tiny">中国 右脚</span>
+        </div>
+        <div class="player">
+          <div class="role">中场</div>
+          <strong>南松 · 21</strong>
+          <span class="tiny">中国 右脚</span>
+        </div>
+        <div class="player">
+          <div class="role">中场</div>
+          <strong>李宁 · 17</strong>
+          <span class="tiny">中国 未知</span>
+        </div>
+        <div class="player">
+          <div class="role">中场</div>
+          <strong>夏合扎提 · 37</strong>
+          <span class="tiny">中国 未知</span>
+        </div>
+        <div class="player">
+          <div class="role">中场</div>
+          <strong>江唯一 · 56</strong>
+          <span class="tiny">中国 未知</span>
+        </div>
+        <div class="player">
+          <div class="role">后卫</div>
+          <strong>杜加利奇 · 20</strong>
+          <span class="tiny">中国 右脚</span>
+        </div>
+        <div class="player">
+          <div class="role">后卫</div>
+          <strong>杨一鸣 · 23</strong>
+          <span class="tiny">中国 未知</span>
+        </div>
+        <div class="player">
+          <div class="role">后卫</div>
+          <strong>姜至鹏 · 4</strong>
+          <span class="tiny">中国 左脚</span>
+        </div>
+        <div class="player">
+          <div class="role">后卫</div>
+          <strong>张卫 · 2</strong>
+          <span class="tiny">中国 右脚</span>
+        </div>
+        <div class="player">
+          <div class="role">后卫</div>
+          <strong>胡睿宝 · 5</strong>
+          <span class="tiny">中国 左脚</span>
+        </div>
+        <div class="player">
+          <div class="role">后卫</div>
+          <strong>李智 · 16</strong>
+          <span class="tiny">中国 未知</span>
+        </div>
+        <div class="player">
+          <div class="role">后卫</div>
+          <strong>于睿 · 15</strong>
+          <span class="tiny">中国 右脚</span>
+        </div>
+        <div class="player">
+          <div class="role">后卫</div>
+          <strong>王峤 · 29</strong>
+          <span class="tiny">中国 未知</span>
+        </div>
+        <div class="player">
+          <div class="role">后卫</div>
+          <strong>张昱杰 · 22</strong>
+          <span class="tiny">中国 未知</span>
+        </div>
+        <div class="player">
+          <div class="role">后卫</div>
+          <strong>申桓铭 · 46</strong>
+          <span class="tiny">中国 未知</span>
+        </div>
+        <div class="player">
+          <div class="role">守门员</div>
+          <strong>季家葆 · 1</strong>
+          <span class="tiny">中国 未知</span>
+        </div>
+        <div class="player">
+          <div class="role">守门员</div>
+          <strong>彭鹏 · 13</strong>
+          <span class="tiny">中国 右脚</span>
+        </div>
+        <div class="player">
+          <div class="role">守门员</div>
+          <strong>赵石 · 14</strong>
+          <span class="tiny">中国 未知</span>
+        </div>
+        <div class="player">
+          <div class="role">守门员</div>
+          <strong>张皓楠 · 49</strong>
+          <span class="tiny">中国 未知</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal" role="dialog" aria-labelledby="loginTitle" aria-modal="true">
+      <button class="modal-close" aria-label="关闭" id="loginClose">×</button>
+      <h3 id="loginTitle">登录</h3>
+      <form id="loginForm">
+        <input type="text" name="username" placeholder="账号" required>
+        <input type="password" name="password" placeholder="密码" required>
+        <div class="error" id="loginError"></div>
+        <div class="modal-actions">
+          <button type="button" class="ghost" id="registerBtn">注册</button>
+          <button type="button" class="ghost" id="loginCancel">取消</button>
+          <button type="submit" class="cta">登录</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="social">
+      <a href="#">微博</a>
+      <a href="#">小红书</a>
+      <a href="#">抖音</a>
+      <a href="#">快手</a>
+    </div>
+    <div class="footer-note">陈嘉涛 · 25216950523· 一起向上</div>
+  </footer>
+
+  <script>
+    // 轮播图配置
+    const cycleImages = [
+      { src: "pic/cycle/111.jpg", alt: "鹏城FC 焦点图 1", caption: "陈涛正式担任深圳新鹏城一线队主教练" },
+      { src: "pic/cycle/222.jpg", alt: "鹏城FC 焦点图 2", caption: "再见，杜加利奇！感谢你的坚韧奉献" },
+      { src: "pic/cycle/333.jpg", alt: "鹏城FC 焦点图 3", caption: "年度照片征集|定格这一年" }
+    ];
+
+    // 赛程数据
+    const matches = [
+      { opponent: "北京国安", date: "2024-09-12T18:00:00", home: true, venue: "深圳市体育中心体育场" },
+      { opponent: "武汉三镇", date: "2024-09-19T20:00:00", home: false, venue: "武汉体育中心体育场" },
+      { opponent: "上海申花", date: "2024-09-26T19:30:00", home: false, venue: "上海体育场" },
+      { opponent: "成都蓉城", date: "2024-10-03T18:30:00", home: true, venue: "深圳市体育中心体育场" }
+    ];
+
+    // 阵容卡片跳转
+    function initPlayerLinks() {
+      const cards = document.querySelectorAll(".player");
+      cards.forEach((card) => {
+        const role = card.querySelector(".role")?.textContent.trim() || "";
+        const nameLine = card.querySelector("strong")?.textContent.trim() || "";
+        const infoLine = card.querySelector(".tiny")?.textContent.trim() || "";
+        const name = nameLine.split("·")[0].trim();
+        const numberMatch = nameLine.match(/·\s*(\d+)/);
+        const number = numberMatch ? numberMatch[1] : "";
+        const infoParts = infoLine.split(/\s+/);
+        const nation = infoParts[0] || "";
+        const foot = infoParts.slice(1).join(" ") || "";
+        const params = new URLSearchParams({ id: number, name, role, nation, foot });
+        const go = () => { window.location.href = `player.html?${params.toString()}`; };
+        card.addEventListener("click", go); // 监听卡片点击跳转
+      });
+    }
+
+    // 渲染赛程列表与精选
+    function renderMatches() {
+      const scheduleEl = document.getElementById("schedule");
+      const gridEl = document.getElementById("matchesGrid");
+      scheduleEl.innerHTML = "";
+      gridEl.innerHTML = "";
+
+      matches.forEach((match, idx) => {
+        const dateObj = new Date(match.date);
+        const dateStr = dateObj.toLocaleDateString("zh-CN", { month: "numeric", day: "numeric" });
+        const timeStr = dateObj.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+        const card = document.createElement("div");
+        card.className = "news-card";
+        const opponentBadge = match.opponent.slice(0, 2);
+        const badgeColor = idx % 2 ? "var(--accent)" : "var(--primary)";
+        const cardHTML = [
+          '<div class="match">',
+          '  <div class="vs">',
+          '    <div class="badge">PC</div>',
+          '    <span>vs</span>',
+          `    <div class="badge" style="color: ${badgeColor}">${opponentBadge}</div>`,
+          '  </div>',
+          '  <button class="ghost" style="padding: 8px 12px;">比赛详情</button>',
+          '</div>',
+          ` <div class="tiny">${match.home ? "主场" : "客场"} · ${match.venue}</div>`,
+          ` <strong>${match.opponent}</strong>`,
+          ` <div class="tiny">${dateStr} · ${timeStr}</div>`
+        ].join("");
+        card.innerHTML = cardHTML;
+        if (scheduleEl.children.length < 3) scheduleEl.appendChild(card.cloneNode(true)); // 精选取前三场
+        gridEl.appendChild(card);
+      });
+    }
+
+    // 初始化轮播
+    function initCarousel() {
+      const track = document.querySelector(".carousel-track");
+      const dots = document.querySelector(".carousel-dots");
+      const prevBtn = document.querySelector(".carousel-btn.prev");
+      const nextBtn = document.querySelector(".carousel-btn.next");
+      if (!track || !dots) return; // 缺少关键元素
+
+      cycleImages.forEach((item) => {
+        const slide = document.createElement("div");
+        slide.className = "slide";
+        slide.style.backgroundImage = `url('${item.src}')`;
+        slide.setAttribute("role", "img");
+        slide.setAttribute("aria-label", item.alt);
+        const caption = document.createElement("div");
+        caption.className = "slide-caption";
+        caption.textContent = item.caption || item.alt;
+        track.appendChild(slide);
+      });
+
+      const total = cycleImages.length;
+      let current = 0;
+
+      function goTo(index) {
+        current = (index + total) % total;
+        track.style.transform = `translateX(-${current * 100}%)`;
+      }
+
+      const next = () => goTo(current + 1);
+      const prev = () => goTo(current - 1);
+
+      nextBtn.addEventListener("click", next); // 下一张
+      prevBtn.addEventListener("click", prev); // 上一张
+      goTo(0);
+    }
+
+    // 登录弹窗与菜单
+    function initLogin() {
+      const loginBtn = document.getElementById("loginBtn");
+      const modal = document.getElementById("loginModal");
+      const closeBtn = document.getElementById("loginClose");
+      const cancelBtn = document.getElementById("loginCancel");
+      const dropdown = document.getElementById("userDropdown");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const userMenu = document.getElementById("userMenu");
+      const form = document.getElementById("loginForm");
+      const errorEl = document.getElementById("loginError");
+      if (!loginBtn || !modal || !form || !dropdown || !logoutBtn || !userMenu) return; // 缺少关键元素
+
+      let loggedInUser = null;
+
+      const showModal = () => { modal.style.display = "flex"; errorEl.textContent = ""; form.reset(); };
+      const hideModal = () => { modal.style.display = "none"; };
+      const toggleDropdown = (show) => { dropdown.style.display = show ? "block" : "none"; };
+
+      loginBtn.addEventListener("click", () => { // 登录按钮点击
+        if (loggedInUser) {
+          const isOpen = dropdown.style.display === "block";
+          toggleDropdown(!isOpen); // 已登录时切换菜单
+        } else {
+          showModal(); // 未登录时弹窗
+        }
+      });
+      closeBtn.addEventListener("click", hideModal); // 关闭按钮
+      cancelBtn.addEventListener("click", hideModal); // 取消按钮
+      modal.addEventListener("click", (e) => { if (e.target === modal) hideModal(); }); // 点击遮罩关闭
+
+      logoutBtn.addEventListener("click", () => { // 退出登录
+        loggedInUser = null;
+        loginBtn.textContent = "登录";
+        loginBtn.disabled = false;
+        toggleDropdown(false);
+      });
+
+      document.addEventListener("click", (e) => { // 全局点击用于收起菜单
+        if (loggedInUser && !userMenu.contains(e.target)) {
+          toggleDropdown(false); // 点击外部时收起菜单
+        }
+      });
+
+      form.addEventListener("submit", (e) => { // 登录表单提交
+        e.preventDefault();
+        const data = new FormData(form);
+        const user = data.get("username");
+        const pass = data.get("password");
+        if (user === "123" && pass === "123") { // 演示账号校验
+          loggedInUser = user;
+          loginBtn.textContent = user;
+          loginBtn.disabled = false;
+          toggleDropdown(false);
+          hideModal();
+        } else {
+          errorEl.textContent = "账号或密码错误，请重试。";
+        }
+      });
+    }
+
+    renderMatches();
+    initCarousel();
+    initLogin();
+    initPlayerLinks();
+  </script>
+</body>
+
+</html>
